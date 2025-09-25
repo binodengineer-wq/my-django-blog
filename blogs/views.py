@@ -2,6 +2,8 @@ from django.shortcuts import render, get_object_or_404
 from .models import Blogs
 
 
+
+
 # Create your views here.
 def index(request):
     blog_posts = Blogs.objects.all().order_by('-created_at')

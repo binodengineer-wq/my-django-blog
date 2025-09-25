@@ -12,7 +12,7 @@
                 
             
                 <div>
-                    <a href="{% url 'blog_detail' blog.id %}">
+                    <a href="{% url 'blog:blog_detail' blog.id %}">
                         <h2>{{ blog.blog_title }} {{ blog.id }}</h2>
                         <p>{{ blog.blog_description | truncatechars:200  }}</p>
                     </a>
