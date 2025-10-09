@@ -1,0 +1,14 @@
+{% if todos %}
+    <h1>Todo lists </h1>
+    <ul>
+        {% for todo in todos %}
+            <li>{{ todo.title }}</li>
+        {% endfor %}
+    </ul>
+{% endif %}
+
+<form method="post">
+    {% csrf_token %}
+    {{ form.as_p }}
+    <button type="submit">Add Todo</button>
+</form>
