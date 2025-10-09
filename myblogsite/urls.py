@@ -20,14 +20,8 @@ from django.contrib.auth import views as auth_views
 
 urlpatterns = [
     path('admin/', admin.site.urls),
-    
-    #direct login/logout URLs
-    path('login/', auth_views.LoginView.as_view(), name= 'login'),
-    path('logout/', auth_views.LogoutView.as_view(), name= 'logout'),
-    
-    # 
-    # path('accounts/', include('django.contrib.auth.urls')),
-    
+    path('accounts/', include('accounts.urls')),
     path('', include("blogs.urls")),
     path('todo/', include("todo.urls")),
+    
 ]

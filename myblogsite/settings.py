@@ -41,6 +41,7 @@ INSTALLED_APPS = [
     #local apps
     'blogs',
     'todo',
+    'accounts',
 ]
 
 MIDDLEWARE = [
