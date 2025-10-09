@@ -1,2 +1,19 @@
 <!-- accoutns/register.html -->
  <h1>Register account</h1>
+ <form method="post">
+    {% csrf_token %}
+    <label> Username: </label><br>
+    <input type="text" name="username"> <br>
+    <label>Password: </label><br>
+    <input type="password" name="password"><br>
+    <label>Confirm Password:</label><br>
+    <input type="password" name="confirm"> <br>
+    <button type="submit">Register</button>
+
+ </form>
+
+ {% for message in messages %}
+    <p>{{ message }}</p>
+ {% endfor %}
+
+ <a href="{% url 'accounts:login' %}">Already have account? Login</a> 

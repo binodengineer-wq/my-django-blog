@@ -1,2 +1,16 @@
 <!-- accounts/login.html-->
-<h1>This login page</h1>
+<h1>login page</h1>
+<form method="POST">
+    {% csrf_token %}
+    <label>Username: </label><br>
+    <input type="text" name="username"><br>
+    <label>Password: </label><br>
+    <input type="password" name="password"><br>
+    <button type="submit">Login</button>
+
+</form>
+{% for message in messages %}
+<p>{{ message }}</p>
+{% endfor %}
+
+<a href="{% url 'accounts:register' %}">Create a new account? Register</a>
