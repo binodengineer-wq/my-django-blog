@@ -1,4 +1,5 @@
 from django.shortcuts import render, get_object_or_404, redirect
+from django.contrib import messages
 from .models import Blogs
 from .forms import ContactForm
 
@@ -38,8 +39,8 @@ def display_contact_form(request):
             email = form.cleaned_data['email']
             message = form.cleaned_data['message']
 
-            #success message
-            success_message = "Thank you! Your message has been sent, " + name
+            #add success message
+            messages.success(request, f"Thank you! Your message has been sent,  + {name}")
 
             #redirect to contact_success
             return redirect("blog:contact_success")
@@ -51,4 +52,16 @@ def display_contact_form(request):
         "success_message" : success_message
         })
 def display_contact_success(request):
+    #check if there's a success message
+    storage = messages.get_messages(request)
+    success_messages = [msg for msg in storage if 'success' in msg.tags]
+
+    if not success_messages:
+        #no success message found, redirect to contact form
+        return redirect('blog:contact_form')
+    #convert back to list so template can iterate
+    messages_list = list(success_messages)
+    context = {
+        'messages': messages_list
+    }
     return render(request, "blog/contact_success.html")

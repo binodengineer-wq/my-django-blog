@@ -19,9 +19,10 @@ def display_todo_form(request):
             todo.save()
             return redirect('todo:display_todo_form')
             
-    else:    form = TodoForm()
+    else:    
+        form = TodoForm()
 
-        #Fetch todos 
+    #Fetch todos 
     todos = Todo.objects.order_by('-created_at')
 
     context = {
