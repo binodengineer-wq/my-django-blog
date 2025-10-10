@@ -1,3 +1,10 @@
 <!-- accounts/dashboard.html -->
- <h1>Welcome, {{ request.user.username }} to dashboard</h1>
- <a href="{% url 'accounts:logout' %}">Logout</a>
+ <h1>Welcome, {{ request.user.username }} to dashboard</h1><a href="{% url 'accounts:logout' %}">Logout</a>
+ {% if todos %}
+ <h2><a href="">My todo lists</a></h2>
+ <ul>
+ {% for todo in todos %}
+    <a href="{% url 'todo:detail_todo' todo.id%}"><li>{{ todo.title }}</li></a>
+ {% endfor %}
+ </ul>
+ {% endif %}

@@ -1,0 +1,7 @@
+<!-- todo/edit.html -->
+ <h1>Detail Todo</h1>
+ <div><a href="{% url 'todo:display_all' %}">View all</a></div>
+ <div>{{ todo.title }}</div>
+ <div>{{todo.description}}</div>
+ 
+ <div>{% if todo.completed %} Completed {% else %} Not completed {% endif %}</div>

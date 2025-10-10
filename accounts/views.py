@@ -3,6 +3,7 @@ from django.contrib.auth.models import User
 from django.contrib.auth import authenticate, login, logout
 from django.contrib.auth.decorators import login_required
 from django.contrib import messages
+from todo.models import Todo
 
 # Create your views here.
 
@@ -52,4 +53,8 @@ def logout_view(request):
 #Dashboard (only for logged-in users)
 @login_required
 def dashboard(request):
-    return render(request, 'accounts/dashboard.html')
+    todos = Todo.objects.order_by("-created_at")
+    context = {
+        'todos':todos,
+    }
+    return render(request, 'accounts/dashboard.html', context)
