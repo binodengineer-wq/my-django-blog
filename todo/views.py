@@ -7,32 +7,35 @@ from django.contrib.auth.decorators import login_required
 @login_required
 def display_todo_form(request):
     
-    if request.method == "POST":
-        #if form submitted
-        form = TodoForm(request.POST)
+    if not request.user:
+        if request.method == "POST":
+            #if form submitted
+            form = TodoForm(request.POST)
 
-        if form.is_valid():
-            todo = form.save(commit=False)
-            #Only set completed_at if the todo is marked as completed
-            if todo.completed:
-                todo.completed_at = timezone.now()
-            else:
-                todo.completed_at = None    
-            todo.save()
-            return redirect('todo:display_todo_form')
-            
-    else:    
-        form = TodoForm()
+            if form.is_valid():
+                todo = form.save(commit=False)
+                #Only set completed_at if the todo is marked as completed
+                if todo.completed:
+                    todo.completed_at = timezone.now()
+                else:
+                    todo.completed_at = None    
+                todo.save()
+                return redirect('todo:display_todo_form')
+                
+        else:    
+            form = TodoForm()
 
-    #Fetch todos to populate in dashboard
-    todos = Todo.objects.order_by('-created_at')
+        #Fetch todos to populate in dashboard
+        todos = Todo.objects.order_by('-created_at')
 
-    context = {
-            'form' : form,
-            'todos' : todos
-        }
-    #added todos in dashboard with "todos"
-    return render(request, 'todo/todo-form.html', context)
+        context = {
+                'form' : form,
+                'todos' : todos
+            }
+        #added todos in dashboard with "todos"
+        return render(request, 'todo/todo-form.html', context)
+    else:
+        return redirect('accounts:dashboard')
 
 @login_required
 def detail_todo(request, id):

@@ -9,7 +9,10 @@ from todo.models import Todo
 
 #Home page
 def home(request):
-    return render(request, 'accounts/home.html')
+    if request.user:
+        return redirect('accounts:dashboard')
+    else:
+        return render(request, 'accounts/home.html', {'user':user})
 
 #Register page
 def register(request):
