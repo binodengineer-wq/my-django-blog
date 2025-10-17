@@ -12,7 +12,7 @@ def home(request):
     if request.user:
         return redirect('accounts:dashboard')
     else:
-        return render(request, 'accounts/home.html', {'user':user})
+        return render(request, 'accounts/home.html')
 
 #Register page
 def register(request):
